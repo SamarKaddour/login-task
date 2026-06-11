@@ -1,0 +1,136 @@
+.field {
+    --border: #d1d5db;
+    --accent: #6366f1;
+    --error: #ef4444;
+    --success: #22c55e;
+    --label: #6b7280;
+
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 360px;
+    font-family: system-ui, sans-serif;
+  }
+
+  .field-inner {
+    position: relative;
+  }
+
+  .field-input {
+    width: 100%;
+    padding: 18px 40px 6px 14px;
+    font-size: 16px;
+    color: #111827;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .field-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+  }
+
+  /* Floating label */
+  .field-label {
+    position: absolute;
+    left: 14px;
+    top: 40%;
+    transform: translateY(-50%);
+    color: var(--label);
+    font-size: 16px;
+    pointer-events: none;
+    transition: all 0.18s ease;
+  }
+
+  .field-input:focus + .field-label,
+  .field.filled .field-label {
+    top: 10px;
+    transform: translateY(0);
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  /* Validation icon */
+  .field-icon {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  /* Error state */
+  .field.error .field-input {
+    border-color: var(--error);
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.12);
+  }
+  .field.error .field-label { color: var(--error); }
+  .field.error .field-icon { background: var(--error); }
+
+  /* Success state */
+  .field.success .field-input {
+    border-color: var(--success);
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.12);
+  }
+  .field.success .field-label { color: var(--success); }
+  .field.success .field-icon { background: var(--success); }
+
+  /* Message line */
+  .field-message {
+    min-height: 18px;
+    margin: 6px 4px 0;
+    font-size: 12.5px;
+    line-height: 1.4;
+    transition: color 0.2s;
+  }
+  .field.error .field-message { color: var(--error); }
+  .field.success .field-message { color: var(--success); }
+
+  
+  .login {
+    display: grid;
+    gap: 18px;
+    max-width: 420px;
+    margin: 40px auto;
+    padding: 32px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    font-family: system-ui, sans-serif;
+  }
+
+  .login h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    color: #111827;
+  }
+
+  .login-btn {
+    margin-top: 8px;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    background: #6366f1;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+  }
+
+  .login-btn:hover:not(:disabled) { background: #4f46e5; }
+
+  .login-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
